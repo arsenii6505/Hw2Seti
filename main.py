@@ -108,7 +108,6 @@ class DNSProtocol(asyncio.DatagramProtocol):
                     self.cache[name] = (ip, time.time() + answer.answers[0].ttl)
                 else:
                     ok = False
-            result = None
             if ok:
                 result = DNSQuery(query.id,
                                   DNSFlags(
@@ -139,13 +138,12 @@ class DNSProtocol(asyncio.DatagramProtocol):
                                       False,
                                       True,
                                       True,
-                                      answer.flags.reply_code),
+                                      answer.flags.reply_code if answer else 2),
                                   query.questions,
                                   [],
                                   [],
                                   [])
             self.transport.sendto(result.encode(), addr)
-
         except Exception as e:
             print(f"Ошибка обработки запроса: {e}")
 

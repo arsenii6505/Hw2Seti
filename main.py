@@ -49,10 +49,10 @@ class DNSProtocol(asyncio.DatagramProtocol):
                 for add_record in answer.additional_records:
                     if add_record.name in ns_names:
                         new_servers.append(Utils.encode_ip(add_record.data, add_record.data_pointer))
-                # if not new_servers:
-                #     for ns in ns_names:
-                #         print(f"разрешаем NS: {ns}")
-                #         new_servers.append(DNSProtocol.resolve(ns))
+                if not new_servers:
+                    for ns in ns_names:
+                        print(f"разрешаем NS: {ns}")
+                        new_servers.append(DNSProtocol.resolve(ns))
                 if new_servers:
                     current_servers = new_servers
                     continue
